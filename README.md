@@ -1,5 +1,7 @@
 # spinloop-lint
 
+[![ci](https://github.com/spinloop-ai/spinloop-lint/actions/workflows/ci.yml/badge.svg)](https://github.com/spinloop-ai/spinloop-lint/actions/workflows/ci.yml)
+
 A small, offline Go linter for [Spinloop](https://docs.spinloop.ai) configs —
 the `Spinloop` files and the engine preset files they reference — that agrees
 with the `spinloop` CLI's dialect rather than re-inventing it.
