@@ -1,31 +1,31 @@
 ## 1. Scaffolding
 
-- [ ] 1.1 Go module `github.com/spinloop-ai/spinloop-lint`; cmd/spinloop-lint; internal packages
-- [ ] 1.2 CI: build, test, vet, gofmt check on push/PR; release workflow (goreleaser) for tags
+- [x] 1.1 Go module `github.com/spinloop-ai/spinloop-lint`; cmd/spinloop-lint; internal packages
+- [x] 1.2 CI: build, test, vet, gofmt check on push/PR; release workflow for tags (hand-rolled binary + tarball builds)
 
 ## 2. Spinloop parsing and validation
 
-- [ ] 2.1 Parser: keyword lines, comments, case-insensitive keywords, env-ref grammar
-- [ ] 2.2 Validators: required/single-occurrence rules, size grammar, PARALLEL, ENV, PARAM, BASEURL, REMOTE
-- [ ] 2.3 Tests
+- [x] 2.1 Parser: keyword lines, comments, case-insensitive keywords, env-ref grammar
+- [x] 2.2 Validators: required/single-occurrence rules, size grammar, PARALLEL, ENV, PARAM, BASEURL, REMOTE
+- [x] 2.3 Tests
 
 ## 3. Preset parsing and validation
 
-- [ ] 3.1 Parser: [*]/[global], named sections, key = value/: , #/; comments, env refs
-- [ ] 3.2 Validators: duplicate sections, section selection vs effective model, path resolution
-- [ ] 3.3 Tests
+- [x] 3.1 Parser: [*]/[global], named sections, key = value/: , #/; comments, env refs
+- [x] 3.2 Validators: duplicate sections, section selection vs effective model, path resolution
+- [x] 3.3 Tests
 
 ## 4. CLI
 
-- [ ] 4.1 Path handling: file, directory-with-Spinloop, recursive walk
-- [ ] 4.2 Exit codes and output format (grouped by file, one finding per line)
-- [ ] 4.3 Tests
+- [x] 4.1 Path handling: file, directory-with-Spinloop, recursive walk
+- [x] 4.2 Exit codes and output format (grouped by file, one finding per line)
+- [x] 4.3 Tests
 
 ## 5. Action and CI/CD
 
-- [ ] 5.1 action.yml (composite) consuming the built binary, public and tag-pinned
-- [ ] 5.2 README (what it does, how to consume, exit codes)
-- [ ] 5.3 LICENSE (Apache-2.0), README badges, release workflow
+- [x] 5.1 action.yml (composite) consuming the built binary, public and tag-pinned
+- [x] 5.2 README (what it does, how to consume, exit codes)
+- [x] 5.3 LICENSE (Apache-2.0), release workflow
 
 ## 6. Consumption in remote-llms
 
