@@ -1,0 +1,32 @@
+schema: spec-driven
+
+# Project context (optional)
+# This is shown to AI when creating artifacts.
+context: |
+  spinloop-lint is a Go CLI that lints Spinloop files and the engine preset
+  files they reference, so a config can be checked on push without launching
+  anything. It is deliberately small and offline: no network, no AWS, no
+  inference engines.
+
+  Tech stack: Go (single module, stdlib only where possible); CLI in
+  cmd/spinloop-lint, parsing and validation in internal/ packages.
+
+  The Spinloop dialect is documented at docs.spinloop.ai and in
+  docs/spinloop-file.md of the spinloop repo (PROVIDER/MODEL/ALIAS/CONTEXT/
+  OUTPUT/PARALLEL/BASEURL/PRESET/PARAM/ENV); the preset dialect is llama.cpp's
+  INI preset format ([*]/[global] sections, key = value, #/; comments), as
+  documented in docs/preset.md and implemented in internal/preset of the
+  spinloop repo. The linter must agree with the real CLI, not a re-invention.
+
+  Conventions: keep test coverage >= 80% (go test ./... -cover); gofmt before
+  committing; commits follow conventional commit format; the linter reports
+  every problem it can find, not just the first; the README is the map, the
+  docs site is the reference.
+
+# Per-artifact rules (optional)
+rules:
+  proposal:
+    - Keep proposals under 500 words
+    - Always include a "Non-goals" section
+  tasks:
+    - Break tasks into chunks of max 2 hours
