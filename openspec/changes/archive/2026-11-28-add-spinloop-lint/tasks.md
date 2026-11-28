@@ -29,11 +29,11 @@
 
 ## 6. Consumption in remote-llms
 
-- [ ] 6.1 .github/workflows/lint.yml in remote-llms using the Action on push
-- [ ] 6.2 Green on this repo's configs
+- [x] 6.1 .github/workflows/lint.yml in remote-llms using the Action on push
+- [x] 6.2 Green on this repo's configs
 
 ## 7. Verify and archive
 
-- [ ] 7.1 `go build ./...`, `go test ./... -race -cover` green (>= 80%)
-- [ ] 7.2 `spinloop-lint` run against remote-llms configs: clean (or findings match expectations)
-- [ ] 7.3 OpenSpec change validated and archived
+- [x] 7.1 `go build ./...`, `go test ./... -race -cover` green (>= 80%)
+- [x] 7.2 `spinloop-lint` run against remote-llms configs: clean (or findings match expectations)
+- [x] 7.3 OpenSpec change validated and archived
