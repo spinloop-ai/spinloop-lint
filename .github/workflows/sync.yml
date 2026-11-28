@@ -1,0 +1,22 @@
+name: sync
+# Catches drift between this repo's dialect tables and the canonical spinloop
+# source. Runs on demand, on pushes to main, and weekly so a change to the
+# dialect in the canonical repo is noticed even when this repo is quiet.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Check dialect tables against the canonical spinloop source
+        run: go test -tags sync ./internal/spinloop/ -v -count=1

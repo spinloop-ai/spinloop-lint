@@ -56,7 +56,8 @@ type Env struct {
 }
 
 // KnownProviders is the catalogue of providers spinloop knows. Keep this in
-// step with internal/catalog/providers.yaml in the spinloop repo.
+// step with internal/catalog/providers.yaml in the canonical spinloop repo —
+// the sync check (go test -tags sync ./internal/spinloop/) verifies it.
 var KnownProviders = map[string]bool{
 	"llamacpp":                true,
 	"vllm":                    true,
@@ -71,11 +72,12 @@ var KnownProviders = map[string]bool{
 	"openai-compatible":       true,
 }
 
-// modelParamFlags lists the canonical flag keys under which a PARAM names an
+// ModelParamFlags lists the canonical flag keys under which a PARAM names an
 // engine's model — llamacpp's hf-repo/model/hf-file, mtplx's and unsloth's
 // model. Engines whose model is positional have none (see serve.go's
-// modelSourceFlags).
-func modelParamFlags(provider string) []string {
+// modelSourceFlags). Keep this in step with the canonical table — the sync
+// check (go test -tags sync ./internal/spinloop/) verifies it.
+func ModelParamFlags(provider string) []string {
 	switch provider {
 	case "llamacpp":
 		return []string{"hf-repo", "model", "hf-file"}
@@ -236,7 +238,7 @@ func Validate(s *Spinloop) []finding.Finding {
 	hasModel := s.Model != "" || s.Alias != ""
 	for _, p := range s.Params {
 		key := p.Key
-		for _, flag := range modelParamFlags(s.Provider) {
+		for _, flag := range ModelParamFlags(s.Provider) {
 			if canonicalKey(key) == flag {
 				hasModel = true
 			}
@@ -345,14 +347,40 @@ func stripComment(s string) string {
 	return s
 }
 
-// canonicalKeyword resolves a Spinloop keyword to its canonical form,
-// accepting the base-URL aliases the real CLI accepts.
+// canonicalKeywords is the set of keywords the linter accepts, in their
+// canonical lower-case form. Keep this in step with the kw* constants in
+// internal/spinloop/spinloop.go of the canonical spinloop repo — the sync
+// check (go test -tags sync ./internal/spinloop/) verifies it.
+var canonicalKeywords = []string{
+	"provider", "model", "alias", "context", "output",
+	"parallel", "baseurl", "preset", "param", "env",
+}
+
+// baseURLAliases are the spellings the canonical CLI accepts for BASEURL.
+var baseURLAliases = []string{"baseurl", "base-url", "base_url", "url"}
+
+// Keywords returns the set of canonical keywords the linter accepts.
+func Keywords() []string {
+	return append([]string(nil), canonicalKeywords...)
+}
+
+// BaseURLAliases returns the spellings accepted for BASEURL.
+func BaseURLAliases() []string {
+	return append([]string(nil), baseURLAliases...)
+}
+
+// canonicalKeyword resolves a Spinloop keyword (already lower-cased) to its
+// canonical form, accepting the base-URL aliases the real CLI accepts.
 func canonicalKeyword(kw string) string {
-	switch kw {
-	case "provider", "model", "alias", "context", "output", "parallel", "preset", "param", "env":
-		return kw
-	case "baseurl", "base-url", "base_url", "url":
-		return "baseurl"
+	for _, k := range canonicalKeywords {
+		if k == kw {
+			return kw
+		}
+	}
+	for _, a := range baseURLAliases {
+		if a == kw {
+			return "baseurl"
+		}
 	}
 	return ""
 }

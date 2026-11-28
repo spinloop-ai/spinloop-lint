@@ -87,6 +87,31 @@ lines, duplicate sections, section selection against the `ALIAS` (a
 single-section preset is always fine), and env references in entry values.
 A preset that is a URL is skipped offline; an unreadable preset is a finding.
 
+## Keeping in step with spinloop
+
+This repo re-implements the Spinloop dialect by hand — the keyword set, the
+provider catalogue, the base-URL aliases, the model-PARAM flag tables —
+because the canonical dialect lives in `internal/` packages of the spinloop
+module, which cannot be imported. A drift between this repo's copies and the
+canonical source would fail silently, so a `sync` check compares them
+against each other and fails loudly when they disagree.
+
+Run it:
+
+```sh
+go test -tags sync ./internal/spinloop/
+```
+
+It fetches the canonical files from `spinloop-ai/spinloop` (default ref:
+`main`; override with `SPINLOOP_REPO_REF`) and compares the dialect tables:
+providers, keywords, base-URL aliases, and the model-PARAM flag tables. The
+sync workflow runs it on push, weekly, and on demand; a failing check means
+the canonical dialect moved and this repo must be updated to match.
+
+The algorithms (size grammar, env-reference grammar, preset selection) are
+ports, not tables, so a change to them in the canonical source will not fail
+this check — review the canonical diff when it moves.
+
 ## Not checked
 
 The full per-engine flag catalogue (the CLI validates that at launch), model
