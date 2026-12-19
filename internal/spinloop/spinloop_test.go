@@ -147,6 +147,35 @@ func TestValidate_UnknownProvider(t *testing.T) {
 	}
 }
 
+func TestValidate_MistralProvider(t *testing.T) {
+	// mistral is a hosted provider like openrouter: MODEL/ALIAS/CONTEXT/
+	// OUTPUT and an optional BASEURL are accepted, with nothing to serve
+	// locally.
+	s, fs := Parse("PROVIDER mistral\nMODEL    mistral-5-flash\nALIAS    mistral-5-flash\nCONTEXT  1M\nOUTPUT   256K\n", "Spinloop")
+	fs = append(fs, Validate(s)...)
+	if len(fs) != 0 {
+		t.Errorf("findings = %v, want none for a valid mistral Spinloop", fs)
+	}
+	// An optional BASEURL override is accepted too.
+	s, fs = Parse("PROVIDER mistral\nALIAS m\nBASEURL https://api.mistral.ai/v1\n", "Spinloop")
+	fs = append(fs, Validate(s)...)
+	if len(fs) != 0 {
+		t.Errorf("findings = %v, want none for mistral with BASEURL", fs)
+	}
+}
+
+func TestValidate_MistralKnownInUnknownMessage(t *testing.T) {
+	// The unknown-provider message must list mistral among the known ones.
+	s, _ := Parse("PROVIDER not-a-provider\nALIAS m\n", "Spinloop")
+	fs := Validate(s)
+	for _, f := range fs {
+		if strings.Contains(f.Msg, "unknown provider") && strings.Contains(f.Msg, "mistral") {
+			return
+		}
+	}
+	t.Errorf("findings = %v, want unknown provider listing mistral", fs)
+}
+
 func TestValidate_MissingModel(t *testing.T) {
 	s, _ := Parse("PROVIDER llamacpp\nCONTEXT 128k\n", "Spinloop")
 	fs := Validate(s)
@@ -181,6 +210,18 @@ func TestValidate_ParamModelStandsIn(t *testing.T) {
 	}
 	if !found {
 		t.Errorf("findings = %v, want missing-model finding for vllm", fs)
+	}
+	// mistral: hosted, takes no engine PARAMs, so no PARAM stands in.
+	s, _ = Parse("PROVIDER mistral\nPARAM model = mistral-5-flash\n", "Spinloop")
+	fs = Validate(s)
+	found = false
+	for _, f := range fs {
+		if strings.Contains(f.Msg, "at least one of MODEL or ALIAS") {
+			found = true
+		}
+	}
+	if !found {
+		t.Errorf("findings = %v, want missing-model finding for mistral", fs)
 	}
 }
 

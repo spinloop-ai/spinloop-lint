@@ -241,7 +241,7 @@ func TestSyncWithCanonicalSource(t *testing.T) {
 		}
 	}
 	// The linter must not know a provider with flags the canonical source does not.
-	for _, provider := range []string{"llamacpp", "mtplx", "unsloth", "vllm", "omlx", "openrouter", "ollama", "amazon-bedrock", "google-vertex", "google-vertex-anthropic", "openai-compatible"} {
+	for _, provider := range []string{"llamacpp", "mtplx", "unsloth", "vllm", "omlx", "openrouter", "ollama", "amazon-bedrock", "google-vertex", "google-vertex-anthropic", "mistral", "openai-compatible"} {
 		if canonicalFlags[provider] == nil {
 			if got := ModelParamFlags(provider); len(got) != 0 {
 				t.Errorf("linter knows model-PARAM flags for %s the canonical source does not: %s", provider, strings.Join(got, ", "))
