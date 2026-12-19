@@ -69,6 +69,7 @@ var KnownProviders = map[string]bool{
 	"amazon-bedrock":          true,
 	"google-vertex":           true,
 	"google-vertex-anthropic": true,
+	"mistral":                 true,
 	"openai-compatible":       true,
 }
 
@@ -422,9 +423,9 @@ func canonicalKey(key string) string {
 }
 
 var providerList = []string{
-	"amazon-bedrock", "google-vertex", "google-vertex-anthropic", "llamacpp",
-	"ollama", "omlx", "mtplx", "unsloth", "openai-compatible", "openrouter",
-	"vllm",
+	"amazon-bedrock", "google-vertex", "google-vertex-anthropic", "mistral",
+	"llamacpp", "ollama", "omlx", "mtplx", "unsloth", "openai-compatible",
+	"openrouter", "vllm",
 }
 
 // validName reports whether s is a shell-style variable name: it starts with
