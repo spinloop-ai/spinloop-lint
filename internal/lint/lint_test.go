@@ -27,6 +27,24 @@ func TestLintSpinloop_Clean(t *testing.T) {
 	}
 }
 
+func TestLintSpinloop_MistralProvider(t *testing.T) {
+	// The hosted mistral provider (spinloop-ai/spinloop#359) must lint clean
+	// end-to-end through the entry point the CLI uses — the path that reported
+	// `unknown provider "mistral"` before the catalogue was updated.
+	dir := t.TempDir()
+	spinloop := filepath.Join(dir, "Spinloop")
+	write(t, spinloop, "PROVIDER mistral\nMODEL    mistral-5-flash\nALIAS    mistral-5-flash\nCONTEXT  1M\nOUTPUT   256K\n")
+	fs := LintSpinloop(spinloop)
+	for _, f := range fs {
+		if strings.Contains(f.Msg, "unknown provider") {
+			t.Errorf("finding = %q, want mistral accepted as a known provider", f.Msg)
+		}
+	}
+	if len(fs) != 0 {
+		t.Errorf("findings = %v, want none", fs)
+	}
+}
+
 func TestLintSpinloop_MissingFile(t *testing.T) {
 	fs := LintSpinloop(filepath.Join(t.TempDir(), "Spinloop"))
 	if len(fs) == 0 {
